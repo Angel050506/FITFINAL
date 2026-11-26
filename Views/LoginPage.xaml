@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FITFINAL.Views.LoginPage"
+    BackgroundColor="#101814"
+    Title="Iniciar sesión">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="FIT-WALLET"
+                FontSize="36"
+                FontAttributes="Bold"
+                TextColor="#72E3A0"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Tu progreso comienza aquí"
+                FontSize="16"
+                TextColor="White"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Iniciar sesión"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="White"
+                Margin="0,20,0,0"/>
+
+            <Label Text="Usuario"
+                   TextColor="White"/>
+
+            <Entry
+                x:Name="UsuarioEntry"
+                Placeholder="Escribe tu usuario"
+                PlaceholderColor="#AAAAAA"
+                TextColor="White"
+                BackgroundColor="#26332B"/>
+
+            <Label Text="Contraseña"
+                   TextColor="White"/>
+
+            <Entry
+                x:Name="PasswordEntry"
+                Placeholder="Escribe tu contraseña"
+                IsPassword="True"
+                PlaceholderColor="#AAAAAA"
+                TextColor="White"
+                BackgroundColor="#26332B"/>
+
+            <Button
+                Text="Iniciar sesión"
+                Clicked="OnLoginClicked"
+                BackgroundColor="#72E3A0"
+                TextColor="#101814"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="55"/>
+
+            <Label
+                x:Name="MensajeLabel"
+                TextColor="#FF7777"
+                HorizontalOptions="Center"/>
+
+            <Button
+                Text="Crear cuenta"
+                Clicked="OnCrearCuentaClicked"
+                BackgroundColor="Transparent"
+                TextColor="#72E3A0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

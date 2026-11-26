@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FITFINAL.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:FITFINAL.Views">
+
+    <!-- INICIO -->
+    <ShellContent
+        Title="Inicio"
+        Route="home"
+        ContentTemplate="{DataTemplate views:HomePage}" />
+
+    <!-- REGISTRAR -->
+    <ShellContent
+        Title="Registrar"
+        Route="register"
+        ContentTemplate="{DataTemplate views:RegisterPage}" />
+
+    <!-- METAS -->
+    <ShellContent
+        Title="Metas"
+        Route="goals"
+        ContentTemplate="{DataTemplate views:GoalsPage}" />
+
+    <!-- REPORTES -->
+    <ShellContent
+        Title="Reportes"
+        Route="reports"
+        ContentTemplate="{DataTemplate views:ReportsPage}" />
+
+    <!-- PRESUPUESTO -->
+    <ShellContent
+        Title="Presupuesto"
+        Route="budget"
+        ContentTemplate="{DataTemplate views:BudgetPage}" />
+
+    <!-- CERRAR SESIÓN -->
+    <MenuItem
+        Text="Cerrar sesión"
+        Clicked="OnCerrarSesionClicked" />
+
+</Shell>

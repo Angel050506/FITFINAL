@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FITFINAL.Views.BudgetPage"
+    Title="Presupuesto"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- ENCABEZADO -->
+            <VerticalStackLayout Spacing="5">
+                <Label
+                    Text="Presupuesto mensual"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    Text="Controla cuánto gastas durante el mes."
+                    FontSize="14"
+                    TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <!-- TARJETA PRESUPUESTO -->
+            <Border
+                Background="{StaticResource CardBackground}"
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Tu límite mensual"
+                        FontSize="16"
+                        TextColor="Gray" />
+
+                    <Label
+                        Text="{Binding BudgetText}"
+                        FontSize="34"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <Label
+                        Text="Establece cuánto deseas gastar al mes."
+                        FontSize="13"
+                        TextColor="Gray" />
+
+                    <!-- INPUT PRESUPUESTO -->
+                    <Entry
+                        Placeholder="Ej. 5000"
+                        Text="{Binding BudgetInput}"
+                        Keyboard="Numeric"
+                        FontSize="18"
+                        TextColor="{StaticResource TextPrimary}"
+                        PlaceholderColor="Gray"
+                        BackgroundColor="#F3F4F6" />
+
+                    <!-- BOTÓN GUARDAR -->
+                    <Button
+                        Text="Guardar presupuesto"
+                        Command="{Binding SaveBudgetCommand}"
+                        BackgroundColor="#57B879"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        HeightRequest="50" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA GASTADO -->
+            <Border
+                Background="{StaticResource CardBackground}"
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Gastado este mes"
+                        FontSize="16"
+                        TextColor="Gray" />
+
+                    <Label
+                        Text="{Binding ExpensesText}"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="#E57373" />
+
+                    <Label
+                        Text="Total de gastos registrados durante el mes actual."
+                        FontSize="13"
+                        TextColor="Gray" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA DINERO RESTANTE -->
+            <Border
+                Background="{StaticResource CardBackground}"
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Dinero restante"
+                        FontSize="16"
+                        TextColor="Gray" />
+
+                    <Label
+                        Text="{Binding RemainingText}"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="{Binding StatusColor}" />
+
+                    <Label
+                        Text="Lo que queda de tu presupuesto."
+                        FontSize="13"
+                        TextColor="Gray" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA PROGRESO -->
+            <Border
+                Background="{StaticResource CardBackground}"
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Uso de tu presupuesto"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextPrimary}" />
+
+                    <!-- PORCENTAJE -->
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label
+                            Grid.Column="0"
+                            Text="Porcentaje utilizado"
+                            FontSize="14"
+                            TextColor="Gray"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding PercentageText}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="{Binding StatusColor}"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                    <!-- BARRA -->
+                    <ProgressBar
+                        Progress="{Binding ProgressValue}"
+                        ProgressColor="{Binding StatusColor}"
+                        BackgroundColor="#E5E7EB"
+                        HeightRequest="14" />
+
+                    <!-- ESTADO -->
+                    <Label
+                        Text="{Binding BudgetStatus}"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="{Binding StatusColor}" />
+
+                    <!-- MENSAJE -->
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        FontSize="14"
+                        TextColor="{Binding StatusColor}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- INFORMACIÓN -->
+            <Border
+                Background="#EAF7EE"
+                Stroke="#C5E7D0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Consejo financiero"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#32834D" />
+
+                    <Label
+                        Text="Intenta mantener tus gastos por debajo de tu presupuesto. Revisar tus movimientos frecuentemente te ayudará a tomar mejores decisiones con tu dinero."
+                        FontSize="14"
+                        TextColor="#32834D" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
