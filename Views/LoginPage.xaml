@@ -3,76 +3,194 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="FITFINAL.Views.LoginPage"
-    BackgroundColor="#101814"
+    BackgroundColor="#0B1120"
     Title="Iniciar sesión">
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30"
-            Spacing="20"
-            VerticalOptions="Center">
+        <Grid Padding="24"
+              MinimumHeightRequest="650">
 
-            <Label
-                Text="FIT-WALLET"
-                FontSize="36"
-                FontAttributes="Bold"
-                TextColor="#72E3A0"
-                HorizontalOptions="Center"/>
+            <VerticalStackLayout
+                Spacing="22"
+                VerticalOptions="Center"
+                HorizontalOptions="Fill">
 
-            <Label
-                Text="Tu progreso comienza aquí"
-                FontSize="16"
-                TextColor="White"
-                HorizontalOptions="Center"/>
+                <!-- LOGO / IDENTIDAD -->
+                <VerticalStackLayout
+                    Spacing="8"
+                    HorizontalOptions="Center">
 
-            <Label
-                Text="Iniciar sesión"
-                FontSize="25"
-                FontAttributes="Bold"
-                TextColor="White"
-                Margin="0,20,0,0"/>
+                    <Border
+                        BackgroundColor="#17263F"
+                        Stroke="#3B82F6"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="22"
+                        HorizontalOptions="Center">
 
-            <Label Text="Usuario"
-                   TextColor="White"/>
+                        <Label
+                            Text="FW"
+                            FontSize="36"
+                            FontAttributes="Bold"
+                            TextColor="#60A5FA"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center" />
 
-            <Entry
-                x:Name="UsuarioEntry"
-                Placeholder="Escribe tu usuario"
-                PlaceholderColor="#AAAAAA"
-                TextColor="White"
-                BackgroundColor="#26332B"/>
+                    </Border>
 
-            <Label Text="Contraseña"
-                   TextColor="White"/>
+                    <Label
+                        Text="FIT-WALLET"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center" />
 
-            <Entry
-                x:Name="PasswordEntry"
-                Placeholder="Escribe tu contraseña"
-                IsPassword="True"
-                PlaceholderColor="#AAAAAA"
-                TextColor="White"
-                BackgroundColor="#26332B"/>
+                    <Label
+                        Text="Tu progreso comienza aquí"
+                        FontSize="14"
+                        TextColor="#94A3B8"
+                        HorizontalTextAlignment="Center" />
 
-            <Button
-                Text="Iniciar sesión"
-                Clicked="OnLoginClicked"
-                BackgroundColor="#72E3A0"
-                TextColor="#101814"
-                FontAttributes="Bold"
-                CornerRadius="12"
-                HeightRequest="55"/>
+                </VerticalStackLayout>
 
-            <Label
-                x:Name="MensajeLabel"
-                TextColor="#FF7777"
-                HorizontalOptions="Center"/>
+                <!-- TARJETA DE INICIO DE SESIÓN -->
+                <Border
+                    BackgroundColor="#111827"
+                    Stroke="#243B64"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="22">
 
-            <Button
-                Text="Crear cuenta"
-                Clicked="OnCrearCuentaClicked"
-                BackgroundColor="Transparent"
-                TextColor="#72E3A0"/>
+                    <VerticalStackLayout Spacing="18">
 
-        </VerticalStackLayout>
+                        <!-- TITULO -->
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label
+                                Text="Bienvenido"
+                                FontSize="26"
+                                FontAttributes="Bold"
+                                TextColor="White" />
+
+                            <Label
+                                Text="Ingresa a tu cuenta para continuar."
+                                FontSize="13"
+                                TextColor="#94A3B8" />
+
+                        </VerticalStackLayout>
+
+                        <!-- USUARIO -->
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Usuario"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#E2E8F0" />
+
+                            <Border
+                                BackgroundColor="#0B1120"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,2">
+
+                                <Entry
+                                    x:Name="UsuarioEntry"
+                                    Placeholder="Escribe tu usuario"
+                                    PlaceholderColor="#64748B"
+                                    TextColor="White"
+                                    BackgroundColor="Transparent"
+                                    ClearButtonVisibility="WhileEditing" />
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- CONTRASEÑA -->
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Contraseña"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="#E2E8F0" />
+
+                            <Border
+                                BackgroundColor="#0B1120"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,2">
+
+                                <Entry
+                                    x:Name="PasswordEntry"
+                                    Placeholder="Escribe tu contraseña"
+                                    IsPassword="True"
+                                    PlaceholderColor="#64748B"
+                                    TextColor="White"
+                                    BackgroundColor="Transparent" />
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- BOTON INICIAR SESION -->
+                        <Button
+                            Text="Iniciar sesión"
+                            Clicked="OnLoginClicked"
+                            BackgroundColor="#3B82F6"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            CornerRadius="12"
+                            HeightRequest="52" />
+
+                        <!-- MENSAJE -->
+                        <Label
+                            x:Name="MensajeLabel"
+                            TextColor="#F87171"
+                            FontSize="13"
+                            HorizontalTextAlignment="Center" />
+
+                        <!-- DIVISOR -->
+                        <BoxView
+                            HeightRequest="1"
+                            BackgroundColor="#334155" />
+
+                        <!-- CREAR CUENTA -->
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label
+                                Text="¿Todavía no tienes cuenta?"
+                                FontSize="13"
+                                TextColor="#94A3B8"
+                                HorizontalTextAlignment="Center" />
+
+                            <Button
+                                Text="Crear cuenta"
+                                Clicked="OnCrearCuentaClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="#60A5FA"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                CornerRadius="12"
+                                HeightRequest="45" />
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- PIE -->
+                <Label
+                    Text="Administra tu dinero. Construye tus metas."
+                    FontSize="12"
+                    TextColor="#64748B"
+                    HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+        </Grid>
     </ScrollView>
+
 </ContentPage>

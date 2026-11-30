@@ -3,50 +3,212 @@
     x:Class="FITFINAL.Views.RegisterPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="{StaticResource PageBackground}">
+    BackgroundColor="{StaticResource PageBackground}"
+    Title="Registrar movimiento">
 
     <Grid RowDefinitions="Auto,*">
 
         <!-- HEADER -->
         <Grid Grid.Row="0"
-              BackgroundColor="{StaticResource PrimaryLight}"
-              Padding="20,40,20,16">
-            <Label Text="Registrar movimiento"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource TextPrimary}" />
+              BackgroundColor="{StaticResource PrimaryColor}"
+              Padding="20,40,20,24">
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="FIT-WALLET"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource AccentLight}" />
+
+                <Label
+                    Text="Registrar movimiento"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Label
+                    Text="Registra tus ingresos y gastos."
+                    FontSize="14"
+                    TextColor="#CBD5E1" />
+
+            </VerticalStackLayout>
         </Grid>
 
         <!-- FORMULARIO -->
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="20" Spacing="16">
 
-                <Border StrokeThickness="1"
-                        Stroke="#E0E0E0"
-                        Background="{StaticResource CardBackground}"
-                        StrokeShape="RoundRectangle 12">
-                    <VerticalStackLayout Padding="16" Spacing="12">
+            <VerticalStackLayout
+                Padding="20"
+                Spacing="18">
 
-                        <Entry Placeholder="Descripción"
-                               Text="{Binding Description}" />
+                <!-- TARJETA DEL FORMULARIO -->
+                <Border
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
 
-                        <Entry Placeholder="Monto"
-                               Keyboard="Numeric"
-                               Text="{Binding Amount}" />
+                    <VerticalStackLayout Spacing="18">
 
-                        <Picker Title="Tipo"
-                                ItemsSource="{Binding Types}"
-                                SelectedItem="{Binding Type}" />
+                        <!-- TITULO -->
+                        <VerticalStackLayout Spacing="5">
 
-                        <Picker Title="Categoría"
-                                ItemsSource="{Binding Categories}"
-                                SelectedItem="{Binding Category}" />
+                            <Label
+                                Text="Detalles del movimiento"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource PrimaryColor}" />
 
-                        <Button Text="Guardar movimiento"
-                                Command="{Binding SaveCommand}"
-                                BackgroundColor="{StaticResource PrimaryColor}"
-                                TextColor="White"
-                                CornerRadius="12" />
+                            <Label
+                                Text="Completa la información del movimiento."
+                                FontSize="13"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                        </VerticalStackLayout>
+
+                        <!-- DESCRIPCION -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Descripción"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Border
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="#F8FAFC"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,2">
+
+                                <Entry
+                                    Placeholder="Ej. Compra de alimentos"
+                                    Text="{Binding Description}"
+                                    PlaceholderColor="{StaticResource TextSecondary}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    BackgroundColor="Transparent" />
+
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- MONTO -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Monto"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Border
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="#F8FAFC"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12,2">
+
+                                <Entry
+                                    Placeholder="0.00"
+                                    Keyboard="Numeric"
+                                    Text="{Binding Amount}"
+                                    PlaceholderColor="{StaticResource TextSecondary}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    BackgroundColor="Transparent" />
+
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- TIPO -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Tipo de movimiento"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Border
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="#F8FAFC"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,0">
+
+                                <Picker
+                                    Title="Selecciona el tipo"
+                                    ItemsSource="{Binding Types}"
+                                    SelectedItem="{Binding Type}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    TitleColor="{StaticResource TextSecondary}"
+                                    BackgroundColor="Transparent" />
+
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- CATEGORIA -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Categoría"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Border
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1"
+                                BackgroundColor="#F8FAFC"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,0">
+
+                                <Picker
+                                    Title="Selecciona una categoría"
+                                    ItemsSource="{Binding Categories}"
+                                    SelectedItem="{Binding Category}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    TitleColor="{StaticResource TextSecondary}"
+                                    BackgroundColor="Transparent" />
+
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- BOTON GUARDAR -->
+                        <Button
+                            Text="Guardar movimiento"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="{StaticResource AccentColor}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            HeightRequest="52"
+                            FontSize="15"
+                            FontAttributes="Bold" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- MENSAJE INFORMATIVO -->
+                <Border
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    Stroke="#BFDBFE"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label
+                            Text="Mantén tus finanzas al día"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource PrimaryColor}" />
+
+                        <Label
+                            Text="Registra cada movimiento para llevar un mejor control de tu dinero y consultar tus reportes."
+                            FontSize="13"
+                            TextColor="{StaticResource PrimaryColor}" />
 
                     </VerticalStackLayout>
                 </Border>

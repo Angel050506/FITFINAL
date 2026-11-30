@@ -8,42 +8,116 @@
     <Application.Resources>
         <ResourceDictionary>
 
-            <!-- Converters -->
-            <converters:TypeToColorConverter x:Key="TypeToColorConverter" />
-            <converters:TypeToBoolConverter x:Key="TypeToBoolConverter" />
-            <converters:ProgressConverter x:Key="ProgressConverter" />
+            <!-- CONVERTERS -->
+            <converters:TypeToColorConverter
+                x:Key="TypeToColorConverter" />
 
-            <!-- Colores tema claro -->
-            <Color x:Key="PrimaryColor">#2E7D32</Color>
-            <!-- Verde medio -->
-            <Color x:Key="PrimaryLight">#A5D6A7</Color>
-            <!-- Verde claro (header) -->
-            <Color x:Key="AccentColor">#388E3C</Color>
-            <!-- Verde para énfasis -->
-            <Color x:Key="DangerColor">#E53935</Color>
-            <!-- Rojo para gastos -->
-            <Color x:Key="CardBackground">#FFFFFF</Color>
-            <!-- Tarjetas blancas -->
+            <converters:TypeToBoolConverter
+                x:Key="TypeToBoolConverter" />
+
+            <converters:ProgressConverter
+                x:Key="ProgressConverter" />
+
+            <!-- ================================= -->
+            <!-- PALETA OFICIAL FIT-WALLET          -->
+            <!-- MIDNIGHT FINANCE                   -->
+            <!-- ================================= -->
+
+            <!-- COLORES PRINCIPALES -->
+            <Color x:Key="PrimaryColor">#0B1120</Color>
+            <Color x:Key="PrimaryLight">#EAF1FC</Color>
+            <Color x:Key="AccentColor">#3B82F6</Color>
+            <Color x:Key="AccentLight">#60A5FA</Color>
+
+            <!-- COLORES DE ESTADO -->
+            <Color x:Key="DangerColor">#EF4444</Color>
+            <Color x:Key="IncomeColor">#3B82F6</Color>
+            <Color x:Key="ExpenseColor">#EF4444</Color>
+
+            <!-- FONDOS -->
             <Color x:Key="PageBackground">#FFFFFF</Color>
-            <!-- Fondo de página blanco -->
-            <Color x:Key="TextPrimary">#212121</Color>
-            <!-- Texto principal oscuro -->
-            <Color x:Key="TextSecondary">#757575</Color>
-            <!-- Texto secundario -->
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="DarkBackground">#0B1120</Color>
 
-            <!-- Estilo global para Label -->
+            <!-- TEXTOS -->
+            <Color x:Key="TextPrimary">#000000</Color>
+            <Color x:Key="TextSecondary">#64748B</Color>
+            <Color x:Key="TextOnDark">#FFFFFF</Color>
+
+            <!-- BOTONES -->
+            <Color x:Key="ButtonSecondary">#17263F</Color>
+            <Color x:Key="ButtonAccent">#3B82F6</Color>
+            <Color x:Key="ButtonLight">#EAF1FC</Color>
+
+            <!-- BORDES Y ELEMENTOS -->
+            <Color x:Key="BorderColor">#E5E7EB</Color>
+            <Color x:Key="DividerColor">#E5E7EB</Color>
+            <Color x:Key="ProgressBackground">#E5E7EB</Color>
+
+            <!-- ================================= -->
+            <!-- ESTILO GLOBAL DE LABEL             -->
+            <!-- ================================= -->
+
             <Style TargetType="Label">
-                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
-                <Setter Property="FontFamily" Value="OpenSansRegular" />
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimary}" />
+
+                <Setter Property="FontFamily"
+                        Value="OpenSansRegular" />
             </Style>
 
-            <!-- Estilo global para Button -->
+            <!-- ================================= -->
+            <!-- ESTILO GLOBAL DE BUTTON            -->
+            <!-- ================================= -->
+
             <Style TargetType="Button">
-                <Setter Property="CornerRadius" Value="12" />
-                <Setter Property="TextColor" Value="White" />
-                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
-                <Setter Property="FontFamily" Value="OpenSansSemibold" />
-                <Setter Property="Padding" Value="12,8" />
+                <Setter Property="CornerRadius"
+                        Value="12" />
+
+                <Setter Property="TextColor"
+                        Value="White" />
+
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource AccentColor}" />
+
+                <Setter Property="FontFamily"
+                        Value="OpenSansSemibold" />
+
+                <Setter Property="Padding"
+                        Value="12,8" />
+
+                <Setter Property="FontSize"
+                        Value="14" />
+            </Style>
+
+            <!-- ================================= -->
+            <!-- ESTILO GLOBAL DE ENTRY             -->
+            <!-- ================================= -->
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimary}" />
+
+                <Setter Property="PlaceholderColor"
+                        Value="{StaticResource TextSecondary}" />
+
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource CardBackground}" />
+            </Style>
+
+            <!-- ================================= -->
+            <!-- ESTILO GLOBAL DE PICKER            -->
+            <!-- ================================= -->
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimary}" />
+
+                <Setter Property="TitleColor"
+                        Value="{StaticResource TextSecondary}" />
+
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource CardBackground}" />
             </Style>
 
         </ResourceDictionary>

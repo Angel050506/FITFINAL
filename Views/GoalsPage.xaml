@@ -9,42 +9,75 @@
 
         <!-- HEADER -->
         <Grid Grid.Row="0"
-              BackgroundColor="{StaticResource PrimaryLight}"
-              Padding="20,40,20,16">
+              BackgroundColor="{StaticResource PrimaryColor}"
+              Padding="20,40,20,20">
 
-            <Label Text="Metas de ahorro"
-                   FontSize="24"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource TextPrimary}" />
+            <VerticalStackLayout Spacing="5">
+                <Label Text="FIT-WALLET"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource AccentLight}" />
+
+                <Label Text="Metas de ahorro"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+
+                <Label Text="Organiza tus objetivos y ahorra poco a poco"
+                       FontSize="13"
+                       TextColor="#B8C7DD" />
+            </VerticalStackLayout>
         </Grid>
 
         <!-- CONTENIDO -->
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="20" Spacing="16">
+            <VerticalStackLayout Padding="20" Spacing="18">
 
                 <!-- CREAR NUEVA META -->
                 <Border StrokeThickness="1"
-                        Stroke="#E0E0E0"
+                        Stroke="{StaticResource BorderColor}"
                         Background="{StaticResource CardBackground}"
-                        StrokeShape="RoundRectangle 12">
+                        StrokeShape="RoundRectangle 16">
 
-                    <VerticalStackLayout Padding="16" Spacing="8">
+                    <VerticalStackLayout Padding="18" Spacing="12">
 
-                        <Label Text="Nueva meta"
-                               FontAttributes="Bold" />
+                        <Label Text="＋ Nueva meta"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+
+                        <Label Text="Define qué quieres ahorrar y cuánto necesitas."
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}" />
 
                         <Entry Placeholder="Nombre de la meta"
-                               Text="{Binding NewGoalName}" />
+                               Text="{Binding NewGoalName}"
+                               BackgroundColor="#F8FAFC"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}" />
 
                         <Entry Placeholder="Cantidad objetivo"
                                Keyboard="Numeric"
-                               Text="{Binding NewGoalTarget}" />
+                               Text="{Binding NewGoalTarget}"
+                               BackgroundColor="#F8FAFC"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}" />
 
                         <Button Text="Agregar meta"
-                                Command="{Binding AddGoalCommand}" />
+                                Command="{Binding AddGoalCommand}"
+                                BackgroundColor="{StaticResource AccentColor}"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="48" />
 
                     </VerticalStackLayout>
                 </Border>
+
+                <!-- TITULO DE LISTA -->
+                <Label Text="Mis objetivos"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
 
                 <!-- LISTA DE METAS -->
                 <CollectionView ItemsSource="{Binding Goals}"
@@ -55,54 +88,78 @@
                         <DataTemplate>
 
                             <Border StrokeThickness="1"
-                                    Stroke="#E0E0E0"
+                                    Stroke="{StaticResource BorderColor}"
                                     Background="{StaticResource CardBackground}"
-                                    StrokeShape="RoundRectangle 12"
-                                    Margin="0,8,0,0">
+                                    StrokeShape="RoundRectangle 16"
+                                    Margin="0,0,0,12">
 
-                                <VerticalStackLayout Padding="16" Spacing="8">
+                                <VerticalStackLayout Padding="18" Spacing="12">
 
-                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <!-- NOMBRE Y CANTIDADES -->
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          RowDefinitions="Auto,Auto">
 
-                                        <Label Grid.Column="0"
+                                        <Label Grid.Row="0"
+                                               Grid.Column="0"
                                                Text="{Binding Name}"
-                                               FontAttributes="Bold" />
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource TextPrimary}" />
 
-                                        <Label Grid.Column="1"
+                                        <Label Grid.Row="0"
+                                               Grid.Column="1"
                                                Text="{Binding Progress, StringFormat='${0:F2}'}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentColor}"
                                                HorizontalTextAlignment="End" />
 
-                                        <Label Grid.Column="2"
-                                               Text="{Binding Target, StringFormat='/${0:F2}'}"
+                                        <Label Grid.Row="1"
+                                               Grid.Column="0"
+                                               Text="Progreso actual"
+                                               FontSize="12"
                                                TextColor="{StaticResource TextSecondary}" />
+
+                                        <Label Grid.Row="1"
+                                               Grid.Column="1"
+                                               Text="{Binding Target, StringFormat='Meta: ${0:F2}'}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               HorizontalTextAlignment="End" />
                                     </Grid>
 
+                                    <!-- BARRA DE PROGRESO -->
                                     <ProgressBar Progress="{Binding Percentage}"
-                                                 ProgressColor="{StaticResource AccentColor}" />
+                                                 ProgressColor="{StaticResource AccentColor}"
+                                                 BackgroundColor="{StaticResource ProgressBackground}"
+                                                 HeightRequest="8" />
 
-                                    <Label Text="Completada"
+                                    <!-- COMPLETADA -->
+                                    <Label Text="✓ Meta completada"
                                            IsVisible="{Binding IsCompleted}"
                                            TextColor="{StaticResource AccentColor}"
                                            FontAttributes="Bold"
-                                           FontSize="12" />
+                                           FontSize="13" />
 
                                     <!-- BOTONES EDITAR Y ELIMINAR -->
                                     <HorizontalStackLayout Spacing="10"
-                                                         Margin="0,8,0,0">
+                                                         Margin="0,4,0,0">
 
                                         <Button Text="Editar"
-                                                BackgroundColor="{StaticResource PrimaryLight}"
-                                                TextColor="{StaticResource TextPrimary}"
+                                                BackgroundColor="{StaticResource ButtonLight}"
+                                                TextColor="{StaticResource PrimaryColor}"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditGoalCommand}"
                                                 CommandParameter="{Binding .}"
-                                                HorizontalOptions="FillAndExpand" />
+                                                HorizontalOptions="FillAndExpand"
+                                                CornerRadius="10" />
 
                                         <Button Text="Eliminar"
-                                                BackgroundColor="#D9534F"
+                                                BackgroundColor="{StaticResource DangerColor}"
                                                 TextColor="White"
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteGoalCommand}"
                                                 CommandParameter="{Binding .}"
-                                                HorizontalOptions="FillAndExpand" />
+                                                HorizontalOptions="FillAndExpand"
+                                                CornerRadius="10" />
 
                                     </HorizontalStackLayout>
 
@@ -114,21 +171,34 @@
 
                 <!-- APORTAR A META -->
                 <Border StrokeThickness="1"
-                        Stroke="#E0E0E0"
+                        Stroke="{StaticResource BorderColor}"
                         Background="{StaticResource CardBackground}"
-                        StrokeShape="RoundRectangle 12">
+                        StrokeShape="RoundRectangle 16">
 
-                    <VerticalStackLayout Padding="16" Spacing="8">
+                    <VerticalStackLayout Padding="18" Spacing="12">
 
-                        <Label Text="Aportar a meta seleccionada"
-                               FontAttributes="Bold" />
+                        <Label Text="Aportar a una meta"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+
+                        <Label Text="Selecciona una meta y registra cuánto quieres agregar."
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}" />
 
                         <Entry Placeholder="Monto a aportar"
                                Keyboard="Numeric"
-                               Text="{Binding ContributionAmount}" />
+                               Text="{Binding ContributionAmount}"
+                               BackgroundColor="#F8FAFC"
+                               TextColor="{StaticResource TextPrimary}"
+                               PlaceholderColor="{StaticResource TextSecondary}" />
 
-                        <Button Text="Aportar"
-                                Command="{Binding ContributeCommand}" />
+                        <Button Text="＋ Aportar"
+                                Command="{Binding ContributeCommand}"
+                                BackgroundColor="{StaticResource AccentColor}"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="48" />
 
                     </VerticalStackLayout>
                 </Border>

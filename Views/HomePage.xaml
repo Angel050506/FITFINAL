@@ -9,39 +9,42 @@
 
         <!-- HEADER -->
         <Grid Grid.Row="0"
-              BackgroundColor="{StaticResource PrimaryLight}"
-              Padding="20,40,20,20">
+              BackgroundColor="{StaticResource PrimaryColor}"
+              Padding="20,40,20,24">
 
-            <VerticalStackLayout Spacing="5">
+            <VerticalStackLayout Spacing="6">
+
                 <Label
                     Text="FIT-WALLET"
                     FontSize="13"
                     FontAttributes="Bold"
-                    TextColor="{StaticResource PrimaryColor}" />
+                    TextColor="{StaticResource AccentLight}" />
 
                 <Label
                     Text="Resumen general"
-                    FontSize="26"
+                    FontSize="27"
                     FontAttributes="Bold"
-                    TextColor="{StaticResource TextPrimary}" />
+                    TextColor="White" />
 
                 <Label
                     Text="Controla tus finanzas y alcanza tus metas."
                     FontSize="14"
-                    TextColor="{StaticResource TextPrimary}" />
-            </VerticalStackLayout>
+                    TextColor="#D1D5DB" />
 
+            </VerticalStackLayout>
         </Grid>
 
         <!-- CONTENIDO -->
         <ScrollView Grid.Row="1">
 
-            <VerticalStackLayout Padding="20" Spacing="18">
+            <VerticalStackLayout
+                Padding="20"
+                Spacing="18">
 
                 <!-- BALANCE ACTUAL -->
                 <Border
                     StrokeThickness="0"
-                    Background="{StaticResource CardBackground}"
+                    BackgroundColor="{StaticResource PrimaryColor}"
                     StrokeShape="RoundRectangle 18"
                     Padding="20">
 
@@ -50,18 +53,18 @@
                         <Label
                             Text="Balance actual"
                             FontSize="15"
-                            TextColor="Gray" />
+                            TextColor="#CBD5E1" />
 
                         <Label
                             Text="{Binding Balance, StringFormat='${0:N2}'}"
                             FontSize="32"
                             FontAttributes="Bold"
-                            TextColor="{StaticResource PrimaryColor}" />
+                            TextColor="{StaticResource AccentLight}" />
 
                         <Label
                             Text="Dinero disponible según tus movimientos"
                             FontSize="12"
-                            TextColor="Gray" />
+                            TextColor="#CBD5E1" />
 
                     </VerticalStackLayout>
                 </Border>
@@ -74,9 +77,9 @@
                     <!-- INGRESOS -->
                     <Border
                         Grid.Column="0"
-                        Stroke="#D6EBDD"
+                        Stroke="#BFDBFE"
                         StrokeThickness="1"
-                        Background="{StaticResource CardBackground}"
+                        BackgroundColor="{StaticResource CardBackground}"
                         StrokeShape="RoundRectangle 16"
                         Padding="16">
 
@@ -85,13 +88,13 @@
                             <Label
                                 Text="Ingresos"
                                 FontSize="14"
-                                TextColor="Gray" />
+                                TextColor="{StaticResource TextSecondary}" />
 
                             <Label
                                 Text="{Binding TotalIncomes, StringFormat='${0:N2}'}"
                                 FontSize="20"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource AccentColor}" />
+                                TextColor="{StaticResource IncomeColor}" />
 
                         </VerticalStackLayout>
                     </Border>
@@ -99,9 +102,9 @@
                     <!-- GASTOS -->
                     <Border
                         Grid.Column="1"
-                        Stroke="#F3DADA"
+                        Stroke="#FECACA"
                         StrokeThickness="1"
-                        Background="{StaticResource CardBackground}"
+                        BackgroundColor="{StaticResource CardBackground}"
                         StrokeShape="RoundRectangle 16"
                         Padding="16">
 
@@ -110,7 +113,7 @@
                             <Label
                                 Text="Gastos"
                                 FontSize="14"
-                                TextColor="Gray" />
+                                TextColor="{StaticResource TextSecondary}" />
 
                             <Label
                                 Text="{Binding TotalExpenses, StringFormat='${0:N2}'}"
@@ -125,14 +128,15 @@
 
                 <!-- PRESUPUESTO MENSUAL -->
                 <Border
-                    Stroke="#E0E0E0"
+                    Stroke="{StaticResource BorderColor}"
                     StrokeThickness="1"
-                    Background="{StaticResource CardBackground}"
+                    BackgroundColor="{StaticResource CardBackground}"
                     StrokeShape="RoundRectangle 18"
                     Padding="18">
 
                     <VerticalStackLayout Spacing="12">
 
+                        <!-- TITULO -->
                         <Grid ColumnDefinitions="*,Auto">
 
                             <Label
@@ -140,7 +144,7 @@
                                 Text="Presupuesto mensual"
                                 FontSize="18"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource TextPrimary}"
+                                TextColor="{StaticResource PrimaryColor}"
                                 VerticalOptions="Center" />
 
                             <Label
@@ -154,7 +158,7 @@
                         <Label
                             Text="Consulta el límite de gasto que estableciste."
                             FontSize="13"
-                            TextColor="Gray" />
+                            TextColor="{StaticResource TextSecondary}" />
 
                         <!-- GASTADO Y PORCENTAJE -->
                         <Grid ColumnDefinitions="*,Auto">
@@ -163,23 +167,24 @@
                                 Grid.Column="0"
                                 Text="Gastado este mes"
                                 FontSize="13"
-                                TextColor="Gray" />
+                                TextColor="{StaticResource TextSecondary}" />
 
                             <Label
                                 Grid.Column="1"
                                 Text="{Binding BudgetPercentageText}"
                                 FontAttributes="Bold"
-                                TextColor="{StaticResource PrimaryColor}" />
+                                TextColor="{StaticResource AccentColor}" />
 
                         </Grid>
 
                         <!-- PROGRESO PRESUPUESTO -->
                         <ProgressBar
                             Progress="{Binding BudgetProgress}"
-                            ProgressColor="{StaticResource PrimaryColor}"
-                            BackgroundColor="#E5E5E5"
+                            ProgressColor="{StaticResource AccentColor}"
+                            BackgroundColor="{StaticResource ProgressBackground}"
                             HeightRequest="12" />
 
+                        <!-- CANTIDADES -->
                         <Grid ColumnDefinitions="*,Auto">
 
                             <Label
@@ -193,29 +198,31 @@
                                 Grid.Column="1"
                                 Text="{Binding BudgetRemainingText}"
                                 FontSize="13"
-                                TextColor="{StaticResource PrimaryColor}" />
+                                TextColor="{StaticResource AccentColor}" />
 
                         </Grid>
 
+                        <!-- BOTON PRESUPUESTO -->
                         <Button
                             Text="Ver presupuesto"
                             Clicked="OnVerPresupuestoClicked"
                             BackgroundColor="{StaticResource PrimaryColor}"
                             TextColor="White"
                             CornerRadius="12"
-                            HeightRequest="45" />
+                            HeightRequest="45"
+                            FontAttributes="Bold" />
 
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- ACCESOS RÁPIDOS -->
+                <!-- ACCESOS RAPIDOS -->
                 <VerticalStackLayout Spacing="12">
 
                     <Label
                         Text="Accesos rápidos"
                         FontSize="18"
                         FontAttributes="Bold"
-                        TextColor="{StaticResource TextPrimary}" />
+                        TextColor="{StaticResource PrimaryColor}" />
 
                     <Grid
                         ColumnDefinitions="*,*,*"
@@ -226,42 +233,45 @@
                             Grid.Column="0"
                             Text="Registrar"
                             Clicked="OnRegistrarClicked"
-                            BackgroundColor="{StaticResource PrimaryColor}"
+                            BackgroundColor="{StaticResource AccentColor}"
                             TextColor="White"
                             CornerRadius="12"
                             HeightRequest="50"
-                            FontSize="13" />
+                            FontSize="13"
+                            FontAttributes="Bold" />
 
                         <!-- METAS -->
                         <Button
                             Grid.Column="1"
                             Text="Mis metas"
                             Clicked="OnMetasClicked"
-                            BackgroundColor="#75B984"
+                            BackgroundColor="{StaticResource PrimaryColor}"
                             TextColor="White"
                             CornerRadius="12"
                             HeightRequest="50"
-                            FontSize="13" />
+                            FontSize="13"
+                            FontAttributes="Bold" />
 
                         <!-- REPORTES -->
                         <Button
                             Grid.Column="2"
                             Text="Reportes"
                             Clicked="OnReportesClicked"
-                            BackgroundColor="#5276C5"
-                            TextColor="White"
+                            BackgroundColor="{StaticResource AccentLight}"
+                            TextColor="{StaticResource PrimaryColor}"
                             CornerRadius="12"
                             HeightRequest="50"
-                            FontSize="13" />
+                            FontSize="13"
+                            FontAttributes="Bold" />
 
                     </Grid>
 
                 </VerticalStackLayout>
 
-                <!-- MENSAJE INFORMATIVO -->
+                <!-- CONSEJO FINANCIERO -->
                 <Border
-                    BackgroundColor="#EAF5EB"
-                    Stroke="#C8E6C9"
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    Stroke="#BFDBFE"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 16"
                     Padding="16">
@@ -272,12 +282,12 @@
                             Text="Consejo financiero"
                             FontSize="16"
                             FontAttributes="Bold"
-                            TextColor="#32834D" />
+                            TextColor="{StaticResource PrimaryColor}" />
 
                         <Label
                             Text="Registrar tus movimientos te ayuda a entender mejor tus hábitos de gasto y a mantener tus metas financieras."
                             FontSize="13"
-                            TextColor="#32834D" />
+                            TextColor="{StaticResource PrimaryColor}" />
 
                     </VerticalStackLayout>
                 </Border>

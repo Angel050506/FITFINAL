@@ -4,258 +4,277 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:FITFINAL.Views"
     x:Class="FITFINAL.Views.ReportsPage"
-    Title="Reportes">
+    Title="Reportes"
+    BackgroundColor="{StaticResource PageBackground}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="20">
+    <Grid RowDefinitions="Auto,*">
 
-            <!-- TITULO -->
+        <!-- HEADER -->
+        <Grid Grid.Row="0"
+              BackgroundColor="{StaticResource PrimaryColor}"
+              Padding="20,40,20,20">
+
             <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="FIT-WALLET"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource AccentLight}" />
+
                 <Label
                     Text="Reportes"
-                    FontSize="28"
+                    FontSize="26"
                     FontAttributes="Bold"
-                    TextColor="{StaticResource TextPrimary}" />
+                    TextColor="White" />
 
                 <Label
                     Text="Resumen de tus finanzas"
-                    FontSize="14"
-                    TextColor="Gray" />
+                    FontSize="13"
+                    TextColor="#B8C7DD" />
+
             </VerticalStackLayout>
+        </Grid>
 
-            <!-- DONA DE PROGRESO DE METAS -->
-            <Border
-                Background="{StaticResource CardBackground}"
-                Stroke="#E0E0E0"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 16"
-                Padding="16">
+        <!-- CONTENIDO -->
+        <ScrollView Grid.Row="1">
 
-                <VerticalStackLayout Spacing="12">
+            <VerticalStackLayout Padding="20"
+                                 Spacing="18">
 
-                    <Label
-                        Text="Progreso de metas"
-                        FontAttributes="Bold"
-                        FontSize="18"
-                        TextColor="{StaticResource TextPrimary}" />
+                <!-- PROGRESO DE METAS -->
+                <Border
+                    Background="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
 
-                    <Grid
-                        ColumnDefinitions="*,*"
-                        ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="15">
 
-                        <!-- GRAFICA DONA -->
-                        <views:GoalDonutView
-                            Grid.Column="0"
-                            Progress="{Binding GoalsProgress}"
-                            HeightRequest="180"
-                            WidthRequest="180"
-                            HorizontalOptions="Center"
-                            VerticalOptions="Center" />
+                        <Label
+                            Text="Progreso de metas"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            TextColor="{StaticResource TextPrimary}" />
 
-                        <!-- INFORMACION DE METAS -->
-                        <VerticalStackLayout
-                            Grid.Column="1"
-                            VerticalOptions="Center"
-                            Spacing="10">
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="12">
 
-                            <Label
-                                Text="Progreso total"
-                                FontSize="13"
-                                TextColor="Gray" />
+                            <!-- GRAFICA DONA -->
+                            <views:GoalDonutView
+                                Grid.Column="0"
+                                Progress="{Binding GoalsProgress}"
+                                HeightRequest="180"
+                                WidthRequest="180"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
 
-                            <Label
-                                Text="{Binding GoalsProgressText}"
-                                FontSize="28"
-                                FontAttributes="Bold"
-                                TextColor="#57B879" />
-
-                            <Label
-                                Text="Ahorrado"
-                                FontSize="13"
-                                TextColor="Gray" />
-
-                            <Label
-                                Text="{Binding TotalGoalsProgress,
-                                StringFormat='${0:N2}'}"
-                                FontSize="18"
-                                FontAttributes="Bold"
-                                TextColor="{StaticResource TextPrimary}" />
-
-                            <Label
-                                Text="Objetivo total"
-                                FontSize="13"
-                                TextColor="Gray" />
-
-                            <Label
-                                Text="{Binding TotalGoalsTarget,
-                                StringFormat='${0:N2}'}"
-                                FontSize="16"
-                                TextColor="{StaticResource TextPrimary}" />
-
-                        </VerticalStackLayout>
-
-                    </Grid>
-
-                </VerticalStackLayout>
-            </Border>
-
-
-            <!-- GRAFICA SEMANAL -->
-            <Border
-                Background="{StaticResource CardBackground}"
-                Stroke="#E0E0E0"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 16"
-                Padding="16">
-
-                <VerticalStackLayout Spacing="15">
-
-                    <Label
-                        Text="Gastos de la semana"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        TextColor="{StaticResource TextPrimary}" />
-
-                    <Label
-                        Text="Resumen de gastos por día"
-                        FontSize="13"
-                        TextColor="Gray" />
-
-                    <!-- BARRAS SEMANALES -->
-                    <CollectionView
-                        ItemsSource="{Binding WeeklyExpenses}"
-                        SelectionMode="None">
-
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-
-                                <Grid
-                                    ColumnDefinitions="50,*,75"
-                                    HeightRequest="45"
-                                    ColumnSpacing="10"
-                                    Padding="0,5">
-
-                                    <!-- DIA -->
-                                    <Label
-                                        Grid.Column="0"
-                                        Text="{Binding Day}"
-                                        VerticalOptions="Center"
-                                        FontSize="13"
-                                        TextColor="{StaticResource TextPrimary}" />
-
-                                    <!-- BARRA -->
-                                    <Grid
-                                        Grid.Column="1"
-                                        BackgroundColor="#F0F0F0"
-                                        HeightRequest="18"
-                                        VerticalOptions="Center">
-
-                                        <BoxView
-                                            WidthRequest="{Binding BarWidth}"
-                                            BackgroundColor="#57B879"
-                                            HorizontalOptions="Start"
-                                            VerticalOptions="Fill" />
-
-                                    </Grid>
-
-                                    <!-- CANTIDAD -->
-                                    <Label
-                                        Grid.Column="2"
-                                        Text="{Binding Amount,
-                                        StringFormat='${0:N2}'}"
-                                        FontSize="12"
-                                        VerticalOptions="Center"
-                                        HorizontalTextAlignment="End"
-                                        TextColor="{StaticResource TextPrimary}" />
-
-                                </Grid>
-
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-
-                    </CollectionView>
-
-                </VerticalStackLayout>
-            </Border>
-
-
-            <!-- GASTOS POR CATEGORIA -->
-            <Border
-                Background="{StaticResource CardBackground}"
-                Stroke="#E0E0E0"
-                StrokeThickness="1"
-                StrokeShape="RoundRectangle 16"
-                Padding="16">
-
-                <VerticalStackLayout Spacing="15">
-
-                    <Label
-                        Text="Gastos por categoría"
-                        FontSize="18"
-                        FontAttributes="Bold"
-                        TextColor="{StaticResource TextPrimary}" />
-
-                    <Label
-                        Text="Distribución de tus gastos"
-                        FontSize="13"
-                        TextColor="Gray" />
-
-                    <!-- LISTA DE CATEGORIAS -->
-                    <CollectionView
-                        ItemsSource="{Binding ExpensesByCategory}"
-                        SelectionMode="None">
-
-                        <CollectionView.EmptyView>
+                            <!-- INFORMACION -->
                             <VerticalStackLayout
-                                Padding="20"
+                                Grid.Column="1"
+                                VerticalOptions="Center"
                                 Spacing="10">
 
                                 <Label
-                                    Text="No hay gastos registrados"
-                                    FontSize="14"
-                                    HorizontalTextAlignment="Center"
-                                    TextColor="Gray" />
+                                    Text="Progreso total"
+                                    FontSize="13"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Label
+                                    Text="{Binding GoalsProgressText}"
+                                    FontSize="26"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource AccentColor}" />
+
+                                <Label
+                                    Text="Ahorrado"
+                                    FontSize="13"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Label
+                                    Text="{Binding TotalGoalsProgress,
+                                    StringFormat='${0:N2}'}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    Text="Objetivo total"
+                                    FontSize="13"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Label
+                                    Text="{Binding TotalGoalsTarget,
+                                    StringFormat='${0:N2}'}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextPrimary}" />
 
                             </VerticalStackLayout>
-                        </CollectionView.EmptyView>
 
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
+                        </Grid>
 
-                                <Grid
-                                    ColumnDefinitions="*,Auto"
-                                    Padding="0,12">
+                    </VerticalStackLayout>
+                </Border>
 
-                                    <!-- NOMBRE CATEGORIA -->
+                <!-- GASTOS SEMANALES -->
+                <Border
+                    Background="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label
+                            Text="Gastos de la semana"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <Label
+                            Text="Resumen de gastos por día"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                        <!-- BARRAS SEMANALES -->
+                        <CollectionView
+                            ItemsSource="{Binding WeeklyExpenses}"
+                            SelectionMode="None">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Grid
+                                        ColumnDefinitions="50,*,75"
+                                        HeightRequest="45"
+                                        ColumnSpacing="10"
+                                        Padding="0,5">
+
+                                        <!-- DIA -->
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="{Binding Day}"
+                                            VerticalOptions="Center"
+                                            FontSize="13"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                        <!-- BARRA -->
+                                        <Grid
+                                            Grid.Column="1"
+                                            BackgroundColor="{StaticResource ProgressBackground}"
+                                            HeightRequest="18"
+                                            VerticalOptions="Center">
+
+                                            <BoxView
+                                                WidthRequest="{Binding BarWidth}"
+                                                BackgroundColor="{StaticResource AccentColor}"
+                                                HorizontalOptions="Start"
+                                                VerticalOptions="Fill" />
+
+                                        </Grid>
+
+                                        <!-- CANTIDAD -->
+                                        <Label
+                                            Grid.Column="2"
+                                            Text="{Binding Amount,
+                                            StringFormat='${0:N2}'}"
+                                            FontSize="12"
+                                            VerticalOptions="Center"
+                                            HorizontalTextAlignment="End"
+                                            TextColor="{StaticResource TextPrimary}" />
+
+                                    </Grid>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- GASTOS POR CATEGORIA -->
+                <Border
+                    Background="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label
+                            Text="Gastos por categoría"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                        <Label
+                            Text="Distribución de tus gastos"
+                            FontSize="13"
+                            TextColor="{StaticResource TextSecondary}" />
+
+                        <!-- LISTA DE CATEGORIAS -->
+                        <CollectionView
+                            ItemsSource="{Binding ExpensesByCategory}"
+                            SelectionMode="None">
+
+                            <!-- CUANDO NO HAY GASTOS -->
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout
+                                    Padding="20"
+                                    Spacing="10">
+
                                     <Label
-                                        Grid.Column="0"
-                                        Text="{Binding Key}"
-                                        FontSize="15"
-                                        VerticalOptions="Center"
-                                        TextColor="{StaticResource TextPrimary}" />
+                                        Text="No hay gastos registrados"
+                                        FontSize="14"
+                                        HorizontalTextAlignment="Center"
+                                        TextColor="{StaticResource TextSecondary}" />
 
-                                    <!-- TOTAL -->
-                                    <Label
-                                        Grid.Column="1"
-                                        Text="{Binding Value,
-                                        StringFormat='${0:N2}'}"
-                                        FontSize="15"
-                                        FontAttributes="Bold"
-                                        VerticalOptions="Center"
-                                        TextColor="#E57373" />
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
 
-                                </Grid>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
 
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
+                                    <Grid
+                                        ColumnDefinitions="*,Auto"
+                                        Padding="0,12">
 
-                    </CollectionView>
+                                        <!-- CATEGORIA -->
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="{Binding Key}"
+                                            FontSize="15"
+                                            VerticalOptions="Center"
+                                            TextColor="{StaticResource TextPrimary}" />
 
-                </VerticalStackLayout>
-            </Border>
+                                        <!-- TOTAL -->
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Value,
+                                            StringFormat='${0:N2}'}"
+                                            FontSize="15"
+                                            FontAttributes="Bold"
+                                            VerticalOptions="Center"
+                                            TextColor="{StaticResource DangerColor}" />
 
+                                    </Grid>
 
-        </VerticalStackLayout>
-    </ScrollView>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 
 </ContentPage>
